@@ -1,0 +1,149 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết sản phẩm đấu giá</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- HEADER & NAVIGATION -->
+    <header>
+      <nav>
+        <a href="index.html" class="logo">🔨 Đấu giá Blockchain</a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="create.html">Đăng sản phẩm</a></li>
+          <li><a href="profile.html">Tài khoản</a></li>
+        </ul>
+
+        <button id="connectWallet">Kết nối ví</button>
+
+        <div id="walletInfo">
+          <span id="walletAddress"></span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="container">
+      <h1>📦 Chi tiết sản phẩm</h1>
+
+      <!-- CONTAINER CHI TIẾT -->
+      <div id="detailContainer" class="detail-container">
+        <!-- Grid 2 cột: Ảnh + Thông tin -->
+        <div class="detail-grid">
+          <!-- Cột ảnh -->
+          <div>
+            <img
+              id="productImage"
+              src=""
+              alt="Product Image"
+              class="detail-image"
+            />
+          </div>
+
+          <!-- Cột thông tin -->
+          <div class="detail-info">
+            <h2 id="productName">Đang tải...</h2>
+
+            <div class="info-row">
+              <span class="info-label">Giá khởi điểm:</span>
+              <span class="info-value" id="startPrice">-</span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label">Giá hiện tại:</span>
+              <span class="info-value" id="currentPrice">-</span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label">Người bán:</span>
+              <span class="info-value" id="seller">-</span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label">Người đấu giá cao nhất:</span>
+              <span class="info-value" id="highestBidder">-</span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label">Thời gian kết thúc:</span>
+              <span class="info-value" id="endTime">-</span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label">Thời gian còn lại:</span>
+              <span class="info-value" id="timeRemaining">-</span>
+            </div>
+            <div
+              class="info-row"
+              style="
+                display: block;
+                margin-top: 15px;
+                border-top: 1px solid #eee;
+                padding-top: 10px;
+              "
+            >
+              <span
+                class="info-label"
+                style="display: block; margin-bottom: 5px"
+                >Mô tả chi tiết:</span
+              >
+              <p
+                class="info-value"
+                id="productDescription"
+                style="white-space: pre-line; line-height: 1.5; color: #555"
+              >
+                Đang tải...
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHẦN ĐẤU GIÁ -->
+        <div class="bid-section">
+          <h3>💰 Đặt giá của bạn</h3>
+
+          <form id="bidForm" class="bid-form">
+            <input
+              type="number"
+              id="bidAmount"
+              class="bid-input"
+              step="0.01"
+              min="0.01"
+              placeholder="Nhập số tiền (CRO)"
+              required
+            />
+            <button type="submit" class="btn-bid" id="bidBtn">
+              Đấu giá ngay
+            </button>
+          </form>
+
+          <div class="message info mt-2">
+            <strong>📌 Lưu ý:</strong>
+            <ul style="text-align: left; margin-top: 0.5rem">
+              <li>Số tiền đấu giá phải cao hơn giá hiện tại</li>
+              <li>
+                Nếu bạn bị ai đó đấu giá cao hơn, tiền sẽ được hoàn lại tự động
+              </li>
+              <li>
+                Người thắng đấu giá sẽ được chuyển tiền cho người bán khi kết
+                thúc
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- IMPORT WEB3.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+
+    <!-- IMPORT CÁC FILE JAVASCRIPT -->
+    <script src="js/web3-config.js"></script>
+    <script src="js/contract.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

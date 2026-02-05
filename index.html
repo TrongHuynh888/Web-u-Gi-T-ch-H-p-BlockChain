@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đấu giá Blockchain - Trang chủ</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- HEADER & NAVIGATION -->
+    <header>
+      <nav>
+        <!-- Logo -->
+        <a href="index.html" class="logo">🔨 Đấu giá Blockchain</a>
+
+        <!-- Menu điều hướng -->
+        <ul class="nav-links">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="create.html">Đăng sản phẩm</a></li>
+          <li><a href="profile.html">Tài khoản</a></li>
+        </ul>
+
+        <!-- Nút kết nối ví -->
+        <button id="connectWallet">Kết nối ví</button>
+
+        <!-- Thông tin ví (ẩn mặc định) -->
+        <div id="walletInfo">
+          <span id="walletAddress"></span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="container">
+      <h1>🏆 Sản phẩm đang đấu giá</h1>
+
+      <!-- Lưới hiển thị sản phẩm -->
+      <div id="productsGrid" class="products-grid">
+        <div class="loading">Đang tải sản phẩm...</div>
+      </div>
+    </main>
+
+    <!-- IMPORT WEB3.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+
+    <!-- IMPORT CÁC FILE JAVASCRIPT -->
+    <script src="js/web3-config.js"></script>
+    <script src="js/contract.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

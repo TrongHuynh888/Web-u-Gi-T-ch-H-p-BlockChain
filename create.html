@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng sản phẩm đấu giá</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🔨 Đấu giá Blockchain</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="create.html">Đăng sản phẩm</a></li>
+                <li><a href="profile.html">Tài khoản</a></li>
+            </ul>
+
+            <button id="connectWallet">Kết nối ví</button>
+
+            <div id="walletInfo">
+                <span id="walletAddress"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="container">
+        <h1>📝 Đăng sản phẩm đấu giá</h1>
+
+        <!-- FORM ĐĂNG SẢN PHẨM -->
+        <div class="form-container">
+            <form id="createForm">
+                <!-- Tên sản phẩm -->
+                <div class="form-group">
+                    <label for="productName">Tên sản phẩm *</label>
+                    <input type="text"
+                           id="productName"
+                           placeholder="Ví dụ: iPhone 15 Pro Max"
+                           required>
+                </div>
+
+                <!-- Mô tả -->
+                <div class="form-group">
+                    <label for="description">Mô tả chi tiết</label>
+                    <textarea id="description"
+                              placeholder="Mô tả chi tiết về sản phẩm..."></textarea>
+                </div>
+
+                <!-- URL ảnh -->
+                <div class="form-group">
+                    <label for="imageUrl">URL ảnh sản phẩm</label>
+                    <input type="url"
+                           id="imageUrl"
+                           placeholder="/images/ProductImage.jpg">
+                    <small>Để trống nếu không có ảnh</small>
+                </div>
+
+                <!-- Giá khởi điểm -->
+                <div class="form-group">
+                    <label for="startPrice">Giá khởi điểm (CRO) *</label>
+                    <input type="number"
+                           id="startPrice"
+                           step="0.01"
+                           min="0.01"
+                           placeholder="Ví dụ: 10.5"
+                           required>
+                </div>
+
+                <!-- Thời gian đấu giá -->
+                <div class="form-group">
+                    <label for="duration">Thời gian đấu giá (phút) *</label>
+                    <input type="number"
+                           id="duration"
+                           min="1"
+                           placeholder="Ví dụ: 60 (1 giờ)"
+                           required>
+                    <small>Nhập số phút (ví dụ: 60 = 1 giờ, 1440 = 1 ngày)</small>
+                </div>
+
+                <!-- Nút submit -->
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    Đăng sản phẩm
+                </button>
+            </form>
+
+            <!-- Hướng dẫn -->
+            <div class="message info mt-2">
+                <strong>📌 Lưu ý:</strong>
+                <ul style="text-align: left; margin-top: 0.5rem;">
+                    <li>Bạn cần kết nối ví MetaMask trước khi đăng sản phẩm</li>
+                    <li>Phí gas sẽ được trừ từ ví của bạn</li>
+                    <li>Sau khi đăng, sản phẩm sẽ xuất hiện trên trang chủ</li>
+                    <li>Bạn không thể hủy phiên đấu giá sau khi đã tạo</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- IMPORT WEB3.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+
+    <!-- IMPORT CÁC FILE JAVASCRIPT -->
+    <script src="js/web3-config.js"></script>
+    <script src="js/contract.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

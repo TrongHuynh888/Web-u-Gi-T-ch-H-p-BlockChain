@@ -1,0 +1,111 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tài khoản của tôi</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- HEADER & NAVIGATION -->
+    <header>
+      <nav>
+        <a href="index.html" class="logo">🔨 Đấu giá Blockchain</a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="create.html">Đăng sản phẩm</a></li>
+          <li><a href="profile.html">Tài khoản</a></li>
+        </ul>
+
+        <button id="connectWallet">Kết nối ví</button>
+
+        <div id="walletInfo">
+          <span id="walletAddress"></span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="container">
+      <h1>👤 Tài khoản của tôi</h1>
+
+      <!-- CONTAINER PROFILE -->
+      <div id="profileContainer" class="profile-container">
+        <!-- HEADER PROFILE -->
+        <div class="profile-header">
+          <h2>Thông tin ví</h2>
+          <p id="userWallet" style="font-size: 1.2rem; margin-top: 1rem">
+            Đang tải...
+          </p>
+        </div>
+
+        <!-- SẢN PHẨM ĐÃ ĐĂNG -->
+        <div class="profile-section">
+          <h3>📦 Sản phẩm đã đăng</h3>
+
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tên sản phẩm</th>
+                <th>Giá khởi điểm</th>
+                <th>Giá hiện tại</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="myProductsList">
+              <tr>
+                <td colspan="5" class="text-center">Đang tải...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- LỊCH SỬ ĐẤU GIÁ -->
+        <div class="profile-section">
+          <h3>💰 Lịch sử đấu giá</h3>
+
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tên sản phẩm</th>
+                <th>Giá đấu</th>
+                <th>Kết quả</th>
+              </tr>
+            </thead>
+            <tbody id="bidHistoryList">
+              <tr>
+                <td colspan="4" class="text-center">Đang tải...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- THỐNG KÊ -->
+        <div class="profile-section">
+          <h3>📊 Thống kê</h3>
+          <div class="detail-grid">
+            <div class="info-row">
+              <span class="info-label">Tổng sản phẩm đã đăng:</span>
+              <span class="info-value" id="totalProducts">0</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Tổng lần đấu giá:</span>
+              <span class="info-value" id="totalBids">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- IMPORT WEB3.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+
+    <!-- IMPORT CÁC FILE JAVASCRIPT -->
+    <script src="js/web3-config.js"></script>
+    <script src="js/contract.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
